@@ -66,6 +66,17 @@ If you cannot create a file, say so rather than claiming it was saved.</pre>
 <li>Check the downloaded file's content and format. A path in a message is not, by itself, proof of a complete deliverable.</li>
 </ol>
 <p>If a preview fails, distinguish that failure from a missing file. If the file is absent, check the requested output, task result and any tool error before retrying. Do not broaden permissions merely because a file operation failed.</p>
+<h2 id="recover-output">Recover a missing or incorrect output</h2>
+<p>First work out whether the problem is the file itself or just how you opened it. An unsupported preview does not mean the file is missing: if the download control is available, download it and open it in an application that supports its format.</p>
+<ul>
+<li><strong>There is no file in Session files.</strong> Check that you are in the original session, then refresh the list. If the run only returned a draft in chat, ask it to save the approved result using an available file-writing tool. Do not ask it to redo the analysis unless the approved content is missing.</li>
+<li><strong>The file opens, but its format or contents are wrong.</strong> Keep that copy, identify exactly what is wrong, and request a differently named replacement. For an Excel result, use the <a href="/blog/compare-pdf-documents-ai-agent/#checked-excel-export">checked XLSX export example</a> to preserve the reviewed values and their source references.</li>
+</ul>
+<pre class="task-template">Use the result I approved in this session. Do not repeat the analysis
+or overwrite any existing file. Save a new copy as [filename and format].
+Tell me the exact filename only if the write succeeds. If the approved
+result or a suitable file-writing tool is unavailable, tell me which.</pre>
+<p>This is a request for a separate file, not a guarantee that the instance can create that format. Reopen the new copy and check the part that was wrong before sharing it.</p>
 <h2 id="troubleshooting">Troubleshoot file upload and download problems</h2>
 <ul>
 <li><strong>The attachment is still processing or Send is unavailable.</strong> Read its status and any error first. For a failed or too-large file, check the instance's allowed types and size limit, then try a smaller relevant extract. Do not repeatedly submit the same attachment.</li>
