@@ -1167,9 +1167,15 @@ test('first-task guide routes readers to distinct file and PDF checks',()=>{
  assert.ok(next.includes('href="/blog/compare-pdf-documents-ai-agent/"'));
  assert.match(next,/A correct answer alone does not prove the tool ran/);
  assert.match(next,/spreadsheet as a separate optional check/);
+ assert.ok(next.includes('href="/blog/compare-pdf-documents-ai-agent/#checked-excel-export"'));
+ const recovery=start.split('<dt id="file-output-check">')[1]?.split('</dd>')[0]??'';
+ assert.match(recovery,/first example intentionally returns text only/);
+ assert.ok(recovery.includes('href="/docs/files-and-workspace/#recover-output"'));
+ assert.match(readFileSync('dist/docs/files-and-workspace/index.html','utf8'),/id="recover-output"/);
  const pdf=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
  assert.ok(pdf.includes('href="/docs/tools-and-runtime-assets/#first-tool-check"'));
  assert.match(pdf,/does not establish PDF parsing or spreadsheet export/);
+ assert.match(pdf,/id="checked-excel-export"/);
 });
 
 test('PDF comparison teaches a missing-source check before spreadsheet delivery',()=>{
