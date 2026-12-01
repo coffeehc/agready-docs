@@ -633,6 +633,13 @@ test('FAQ answers download decisions with release and privacy boundaries',()=>{
  assert.match(main,/local model does not make a separately connected external tool local/);
  assert.match(main,/Optional Google Analytics is off until you allow it/);
  assert.match(main,/Website analytics preferences do not configure the data flow/);
+ const recovery=main.split('<h3 id="missing-task-download">')[1]?.split('<h3>')[0];
+ assert.ok(recovery, 'FAQ has a directly linkable missing-download answer');
+ for(const phrase of ['Session files','original session','without repeating the analysis','file-writing tool','file recovery steps','checked Excel export example']) assert.ok(recovery.includes(phrase),phrase);
+ for(const [path, anchor] of [['/docs/files-and-workspace/', 'recover-output'], ['/blog/compare-pdf-documents-ai-agent/', 'checked-excel-export']]) {
+  assert.ok(recovery.includes('href="'+path+'#'+anchor+'"'));
+  assert.ok(readFileSync('dist'+path+'index.html','utf8').includes('id="'+anchor+'"'));
+ }
  assert.doesNotMatch(main,/Google Analytics is not configured|about this preview/);
  assert.match(html,/rel="canonical" href="https:\/\/agready.ai\/faq\/"/);
  build();
