@@ -63,3 +63,9 @@ summary:focus-visible{outline:3px solid #6c8934;outline-offset:4px}
 
 /* Keep the download route explicit without crowding the main setup action. */
 .hero-download-note{max-width:440px;margin:18px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+
+.prompt-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+.prompt-actions button{min-height:44px}
+.prompt-actions button[hidden]{display:none}
+.prompt-actions:not(:has(button:not([hidden]))){display:none}
+.prompt-actions [role="status"]{font-size:14px;color:var(--muted)}

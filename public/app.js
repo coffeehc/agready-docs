@@ -73,6 +73,21 @@
   document.querySelectorAll('[data-cta]').forEach(link => link.addEventListener('click', () => {
     if (configured && choice === 'accepted' && window.gtag) window.gtag('event', 'navigation_click', { cta_name: link.dataset.cta, page_location: location.origin + location.pathname, page_referrer: '' });
   }));
+  document.querySelectorAll('[data-copy-prompt]').forEach(button => {
+    const target = document.getElementById(button.dataset.copyPrompt);
+    const result = document.getElementById(button.dataset.copyPrompt + '-status');
+    if (!target || !result || !navigator.clipboard?.writeText) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      result.textContent = '';
+      try {
+        await navigator.clipboard.writeText(target.textContent);
+        result.textContent = 'Copied.';
+      } catch {
+        result.textContent = 'Could not copy automatically. Select and copy the prompt below.';
+      }
+    });
+  });
   describe();
   enable();
 })();

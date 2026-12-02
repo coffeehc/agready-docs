@@ -9,7 +9,7 @@ function harness(id='',saved=null,blockedStorage=false,hostname='agready.ai'){
  function node(key){if(!nodes.has(key))nodes.set(key,{textContent:'',disabled:false,open:false,hidden:true,contains(el){return el?.ownerBanner===key},focus(options){this.focused=true;this.focusOptions=options},addEventListener(type,fn){listeners[key+':'+type]=fn},showModal(){this.open=true},remove(){this.removed=true}});return nodes.get(key)}
  const cta={dataset:{cta:'explore_workspace'},addEventListener(type,fn){listeners['cta:'+type]=fn}};
  const window={};
- const document={cookie:'',title:'AgReady',querySelector(){return {content:id}},getElementById:node,querySelectorAll(){return [cta]},createElement(){return {remove(){this.removed=true}}},head:{appendChild(s){requests.push(s.src);nodes.set(s.id,s)}}};
+ const document={cookie:'',title:'AgReady',querySelector(){return {content:id}},getElementById:node,querySelectorAll(selector){return selector==='[data-cta]'?[cta]:[]},createElement(){return {remove(){this.removed=true}}},head:{appendChild(s){requests.push(s.src);nodes.set(s.id,s)}}};
  const context={window,document,localStorage:{getItem(k){if(blockedStorage)throw new Error('blocked');return storage.get(k)||null},setItem(k,v){if(blockedStorage)throw new Error('blocked');storage.set(k,v)}},location:{origin:'https://agready.ai',pathname:'/',hostname,search:'?secret=never',hash:'#never'},Date,encodeURIComponent};
  vm.runInNewContext(source,context);
  return {window,document,nodes,requests,storage,click:(k)=>listeners[k+':click'](),events:()=>window.dataLayer?.map(a=>Array.from(a))||[]};

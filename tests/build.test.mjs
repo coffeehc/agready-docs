@@ -1215,3 +1215,19 @@ test('PDF comparison provides a checked XLSX handoff without claiming export',()
  }
  assert.ok(html.indexOf('id="checked-excel-export"') > html.indexOf('id="missing-pdf-check"'));
 });
+
+test('PDF tutorial exposes three independently labeled copy buttons and keeps prompt text readable',()=>{
+ build();
+ const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
+ const prompts=[
+  ['compare-pdf-prompt','Copy comparison prompt','Use only the three attached'],
+  ['check-missing-pdf-prompt','Copy missing-file check','I expect three attached'],
+  ['export-reviewed-xlsx-prompt','Copy Excel export prompt','Use only the comparison'],
+ ];
+ assert.equal([...html.matchAll(/data-copy-prompt=/g)].length,prompts.length);
+ for(const [id,label,start] of prompts){
+  assert.ok(html.includes('hidden data-copy-prompt="'+id+'">'+label+'</button>'));
+  assert.ok(html.includes('role="status" id="'+id+'-status"'));
+  assert.ok(html.includes('<pre class="task-template" id="'+id+'">'+start));
+ }
+});
