@@ -1,0 +1,8 @@
+Fictional project: Cedar
+Action: Review the outline
+Owner: Taylor
+Due: 12 November 2026
+Action: Check the references
+Owner: not stated
+Due: not stated
+End marker: CEDAR-END-42

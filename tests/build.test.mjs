@@ -1231,3 +1231,20 @@ test('PDF tutorial exposes three independently labeled copy buttons and keeps pr
   assert.ok(html.includes('<pre class="task-template" id="'+id+'">'+start));
  }
 });
+
+test('file quickstart ships a fictional input matching the inline example and separate read/save prompts',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/docs/files-and-workspace/index.html','utf8');
+ const section=html.split('id="first-file-task"')[1]?.split('<h2 id="workspace"')[0]??'';
+ assert.match(section,/href="\/samples\/file-check\.txt" download="file-check\.txt"/);
+ const sample=readFileSync('dist/samples/file-check.txt','utf8');
+ assert.equal(section.match(/<pre class="task-template">(Fictional project: Cedar[\s\S]+?)<\/pre>/)?.[1],sample.trimEnd());
+ assert.match(sample,/End marker: CEDAR-END-42\n$/);
+ assert.doesNotMatch(readFileSync('dist/sitemap.xml','utf8'),/\/samples\/file-check\.txt/);
+ for(const [id,step] of [['first-file-read-prompt','Do not browse, edit the original, create a file'],['first-file-save-prompt','new plain-text file named cedar-actions.txt']]){
+  assert.ok(section.includes('hidden data-copy-prompt="'+id+'"'));
+  assert.ok(section.includes('role="status" id="'+id+'-status"'));
+  assert.ok(section.split('<pre class="task-template" id="'+id+'">')[1]?.split('</pre>')[0].includes(step));
+ }
+ assert.ok(section.indexOf('id="first-file-read-prompt"') < section.indexOf('id="first-file-save-prompt"'));
+});
