@@ -1248,3 +1248,12 @@ test('file quickstart ships a fictional input matching the inline example and se
  }
  assert.ok(section.indexOf('id="first-file-read-prompt"') < section.indexOf('id="first-file-save-prompt"'));
 });
+
+test('FAQ distinguishes missing PDF pages from missing attachments and unverified OCR',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/faq/index.html','utf8');
+ const answer=html.split('<h3 id="pdf-pages-missing">')[1]?.split('<h3')[0]??'';
+ for(const phrase of ['try selecting a sentence','may need OCR','physical PDF pages actually checked','unreadable pages marked as unreadable','blank cells or zeros','permitted text extract','href="/docs/tools-and-runtime-assets/#tool-troubleshooting"','href="/blog/compare-pdf-documents-ai-agent/#missing-pdf-check"','whole attachment is absent']) assert.ok(answer.includes(phrase),phrase);
+ assert.match(html,/rel="canonical" href="https:\/\/agready\.ai\/faq\/"/);
+ assert.match(readFileSync('dist/sitemap.xml','utf8'),/<loc>https:\/\/agready\.ai\/faq\/<\/loc>/);
+});
