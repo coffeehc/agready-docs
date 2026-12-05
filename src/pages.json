@@ -156,6 +156,12 @@
     "description": "Turn several PDFs into a source-linked comparison table. Use a reusable AgReady prompt, check OCR and missing fields, and verify spreadsheet output."
   },
   {
+    "source": "src/blog-compare-document-versions.html",
+    "path": "/blog/compare-document-versions-ai-agent/",
+    "title": "Compare two versions of a document with an AI agent | AgReady",
+    "description": "Compare old and new document versions with a reusable prompt and two sample briefs. Verify additions, removals and changes before writing a handoff."
+  },
+  {
     "source": "src/blog-grok-bot-alternative.html",
     "path": "/blog/grok-bot-self-hosted-alternative/",
     "title": "AgReady: A Self-Hosted Grok Bot Alternative",

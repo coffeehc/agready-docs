@@ -1,0 +1,9 @@
+Fictional Harbor handoff | Version 1
+
+Delivery
+[H1] Submit by 15:00 UTC on 8 April.
+[H2] Deliver a single PDF.
+[H3] Send the printed cover sheet separately.
+
+Review
+[H4] Morgan reviews the handoff.

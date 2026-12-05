@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="site-revision" content="document-version-compare-20261205"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title><meta name="description" content="{{DESCRIPTION}}"><meta name="robots" content="{{ROBOTS}}">
+<meta name="google-site-verification" content="{{VERIFICATION}}"><meta name="ga4-measurement-id" content="{{GA_ID}}">
+<link rel="canonical" href="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESCRIPTION}}"><meta property="og:url" content="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:image" content="{{ORIGIN}}/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f5f3ee">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="container nav"><a class="brand" href="/" aria-label="AgReady home"><span class="brand-mark" aria-hidden="true">a<span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span></span>AgReady<span class="brand-suffix">.ai</span></a><nav aria-label="Main navigation"><a href="/product/">Product</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav><a class="nav-cta" href="/docs/getting-started/" aria-label="Get started: setup and first-task guide">Get started</a></div></header><section id="analytics-banner" class="analytics-banner" role="region" aria-labelledby="analytics-banner-title" hidden><div class="container analytics-banner-inner"><div><h2 id="analytics-banner-title">Optional Google Analytics</h2><p>Allow Google Analytics to measure page visits, scrolling, outbound links and file-link clicks? You can use this site without it and change your choice in the footer. This choice does not control Cloudflare performance measurement. <a href="/privacy/">Privacy notice</a>.</p></div><div class="analytics-banner-actions"><button id="banner-accept" class="button secondary" type="button">Allow Google Analytics</button><button id="banner-decline" class="button secondary" type="button">Decline Google Analytics</button></div></div></section>
+<main tabindex="-1" id="main" class="container reading-page"><div class="eyebrow">WORKFLOW TUTORIAL · DECEMBER 5, 2026</div>
+<h1>Compare two versions of a document with an AI agent</h1>
+<p class="reading-lead">You have the old brief and the revised one. Find what changed, check where it changed, and turn the confirmed differences into a short handoff.</p>
+<p>Use this workflow to explain the practical impact of a revision. If you need every layout or character-level difference, start with a document comparison tool, such as <a href="https://helpx.adobe.com/uk/acrobat/using/compare-documents.html">Acrobat’s Compare Files</a>, and review the originals. A generated summary is not a complete redline.</p>
+<section aria-labelledby="version-inputs"><h2 id="version-inputs">Label the old and new files before comparing</h2>
+<p>Download both fictional, plain-text briefs: <a href="/samples/harbor-brief-v1.txt" download="harbor-brief-v1.txt">Harbor version 1 (old)</a> and <a href="/samples/harbor-brief-v2.txt" download="harbor-brief-v2.txt">Harbor version 2 (new)</a>. <a href="/docs/files-and-workspace/">Attach both to a fresh AgReady session</a>. On a real task, verify which file is the approved baseline and which is the proposed revision. Do not infer that from upload order or filenames alone.</p>
+<p>Both sample files are intentionally small. This is a practice exercise, not a reported AgReady run. For PDFs, <a href="/blog/compare-pdf-documents-ai-agent/">check page coverage and source references</a> first. If one file or section is unreadable, leave the corresponding comparison unresolved rather than labeling content as removed.</p>
+</section>
+<section aria-labelledby="version-prompt"><h2 id="version-prompt">Ask for a source-linked change list</h2>
+<div class="prompt-actions"><button type="button" class="button secondary" hidden data-copy-prompt="compare-versions-prompt">Copy version comparison prompt</button><span role="status" id="compare-versions-prompt-status"></span></div>
+<pre class="task-template" id="compare-versions-prompt">Use only the two attached fictional Harbor briefs.
+Old: harbor-brief-v1.txt. New: harbor-brief-v2.txt.
+
+Confirm which files and sections you could read. Stop if either
+file is missing or unreadable. Do not fill gaps from memory.
+
+Compare the requirements by meaning, not line order. In chat, return
+one row per confirmed change: source ID, added/removed/changed,
+old wording, new wording, and what the team would need to do.
+Cite the filename and source ID for any wording you quote.
+Report moved but unchanged requirements separately.
+Mark a requirement removed only after checking the complete new brief.
+
+Do not edit the source files, send messages, or create a new file yet.</pre>
+</section>
+<section aria-labelledby="version-answer"><h2 id="version-answer">Check the four changes and one unchanged item</h2>
+<p>These are the expected results from the supplied samples. Compare the old and new files yourself before accepting the change list.</p>
+<ul>
+<li><strong>[H1] Changed:</strong> the date moves from 8 April to 9 April; 15:00 UTC stays the same.</li>
+<li><strong>[H2] Changed:</strong> keep the PDF and add a CSV of the issue list.</li>
+<li><strong>[H3] Removed:</strong> the separate printed cover sheet is no longer required in the new full brief.</li>
+<li><strong>[H5] Added:</strong> flag unresolved issues in the PDF.</li>
+<li><strong>[H4] Moved, not changed:</strong> the Review section moved above Delivery. Morgan is still the reviewer.</li>
+</ul>
+<p>If the newer file is an addendum rather than a full replacement, absence does not prove removal. Check the addendum’s stated scope and any unresolved conflict before updating a requirement. Only after review, <a href="/docs/files-and-workspace/#download">save and download a separate result</a> if your setup provides the needed tools.</p>
+</section>
+</main>
+<footer class="container footer"><a class="brand" href="/">AgReady<span class="brand-suffix">.ai</span></a><a class="footer-link" href="/faq/">FAQ</a><a class="footer-link" href="/privacy/">Privacy</a><a class="footer-link" href="mailto:hello@agready.ai">hello@agready.ai</a><button class="privacy-link" id="privacy-open" type="button">Google Analytics preference</button><span class="footer-year">© 2026 AgReady</span></footer>
+<dialog id="privacy-dialog" aria-labelledby="privacy-title"><form method="dialog"><button class="dialog-close" aria-label="Close Google Analytics preference"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form><div class="eyebrow">YOUR CHOICE</div><h2 id="privacy-title">Google Analytics preference</h2><p id="analytics-status">Google Analytics is not configured. No Google Analytics script is loaded.</p><p>Cloudflare provides website delivery and performance measurement separately. This preference controls only optional Google Analytics; it does not disable Cloudflare measurement.</p><p>If you allow Google Analytics, it measures page visits, scrolling, outbound links, file-link clicks and selected internal navigation. Enhanced events can include destination URLs and link details. Our manual events omit page query parameters and referrers; this is not a blanket filter for Google’s automatic events. Do not put sensitive information in website URLs. This website does not intentionally send task content, file contents or email addresses.</p><p>Your choice is saved in this browser. Declining Google Analytics does not affect page access. You can change this preference here or clear this site's browser data.</p><p>Read the <a href="/privacy/">Website Privacy Notice</a> for website delivery, performance measurement and contact information.</p><div class="consent-actions"><button class="button primary" id="analytics-accept" type="button">Allow Google Analytics</button><button class="button secondary" id="analytics-decline" type="button">Decline Google Analytics</button></div><p id="consent-feedback" role="status" aria-live="polite"></p></dialog>
+</body></html>

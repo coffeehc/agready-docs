@@ -1,0 +1,9 @@
+Fictional Harbor handoff | Version 2
+
+Review
+[H4] Morgan reviews the handoff.
+
+Delivery
+[H1] Submit by 15:00 UTC on 9 April.
+[H2] Deliver a PDF and a CSV of the issue list.
+[H5] Flag unresolved issues in the PDF.

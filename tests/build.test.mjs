@@ -36,7 +36,7 @@ test('invalid analytics ID and unsafe origin fail closed',()=>{
 test('all content pages have real navigation, preview safeguards and no unconfirmed release paths',()=>{
  build();
  const pages=JSON.parse(readFileSync('src/pages.json','utf8'));
- assert.equal(pages.length,32);
+ assert.equal(pages.length,33);
  for(const page of pages){
   const html=readFileSync('dist'+page.path+'index.html','utf8');
   assert.equal((html.match(/<h1\b/g)||[]).length,1,page.path);
@@ -176,7 +176,7 @@ test('404 output is noindex, not canonicalized and excluded from the content sit
  assert.match(missing,/href="\/"/);assert.match(missing,/href="\/docs\/"/);
  assert.match(missing,/name="ga4-measurement-id" content=""/);
  const sitemap=readFileSync('dist/sitemap.xml','utf8');
- assert.equal((sitemap.match(/<loc>/g)||[]).length,33);
+ assert.equal((sitemap.match(/<loc>/g)||[]).length,34);
  assert.doesNotMatch(sitemap,/404/);
  assert.ok(!existsSync('dist/_redirects'));
  build();
@@ -420,7 +420,7 @@ test('related products distinguish information and messaging from native AgReady
  assert.match(html,/href="https:\/\/lead\.agready\.ai\/"/);
  assert.match(html,/href="https:\/\/letter\.agready\.ai\/"/);
  assert.doesNotMatch(html,/xletter\.51apis\.com|xletter-skill|github\.com\/coffeehc\/(?:lead|letter)(?:["/])|guaranteed delivery|SMTP-compatible/);
- assert.equal(JSON.parse(readFileSync('src/pages.json','utf8')).length,32);
+ assert.equal(JSON.parse(readFileSync('src/pages.json','utf8')).length,33);
  assert.match(html,/rel="canonical" href="https:\/\/agready\.ai\/product\/"/);
 });
 
@@ -508,7 +508,7 @@ test('docs task paths connect real work to existing guides without inventing res
  const routes=new Set(JSON.parse(readFileSync('src/pages.json','utf8')).map(p=>p.path));
  for(const [,href] of section.matchAll(/href="([^"]+)"/g)) assert.ok(routes.has(href),'Known task-path destination: '+href);
  assert.ok(html.indexOf('id="task-paths"')<html.indexOf('Set up an instance'));
- assert.equal((readFileSync('dist/sitemap.xml','utf8').match(/<loc>/g)||[]).length,33);
+ assert.equal((readFileSync('dist/sitemap.xml','utf8').match(/<loc>/g)||[]).length,34);
 });
 
 
@@ -1256,4 +1256,38 @@ test('FAQ distinguishes missing PDF pages from missing attachments and unverifie
  for(const phrase of ['try selecting a sentence','may need OCR','physical PDF pages actually checked','unreadable pages marked as unreadable','blank cells or zeros','permitted text extract','href="/docs/tools-and-runtime-assets/#tool-troubleshooting"','href="/blog/compare-pdf-documents-ai-agent/#missing-pdf-check"','whole attachment is absent']) assert.ok(answer.includes(phrase),phrase);
  assert.match(html,/rel="canonical" href="https:\/\/agready\.ai\/faq\/"/);
  assert.match(readFileSync('dist/sitemap.xml','utf8'),/<loc>https:\/\/agready\.ai\/faq\/<\/loc>/);
+});
+
+test('document revision exercise publishes a checked two-version sample and answer key',()=>{
+ const route='/blog/compare-document-versions-ai-agent/';
+ const file='dist'+route+'index.html';
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const page=readFileSync(file,'utf8');
+ const blog=readFileSync('dist/blog/index.html','utf8');
+ assert.ok(blog.includes('href="'+route+'"'));
+ assert.ok(page.includes('rel="canonical" href="https://agready.ai'+route+'"'));
+ const sitemap=readFileSync('dist/sitemap.xml','utf8');
+ assert.ok(sitemap.includes('<loc>https://agready.ai'+route+'</loc>'));
+ assert.doesNotMatch(sitemap,/harbor-brief-v[12]\.txt/);
+ const [oldFile,newFile]=[1,2].map(n=>{
+  const path='/samples/harbor-brief-v'+n+'.txt';
+  assert.ok(page.includes('href="'+path+'" download="harbor-brief-v'+n+'.txt"'));
+  return readFileSync('dist'+path,'utf8');
+ });
+ const parse=file=>new Map([...file.matchAll(/^\[(H\d+)\] (.+)$/gm)].map(([,id,text])=>[id,text]));
+ const oldRows=parse(oldFile), newRows=parse(newFile);
+ assert.deepEqual([...oldRows.keys()],['H1','H2','H3','H4']);
+ assert.deepEqual([...newRows.keys()],['H4','H1','H2','H5']);
+ assert.equal(oldRows.get('H4'),newRows.get('H4'));
+ assert.ok(oldRows.get('H1').includes('8 April') && newRows.get('H1').includes('9 April'));
+ assert.ok(oldRows.get('H2').includes('single PDF') && newRows.get('H2').includes('PDF and a CSV'));
+ assert.deepEqual([...oldRows.keys()].filter(id=>!newRows.has(id)),['H3']);
+ assert.deepEqual([...newRows.keys()].filter(id=>!oldRows.has(id)),['H5']);
+ assert.match(page,/not a reported AgReady run/);
+ assert.match(page,/absence does not prove removal/);
+ assert.match(page,/hidden data-copy-prompt="compare-versions-prompt"/);
+ assert.match(page,/id="compare-versions-prompt">Use only the two attached/);
+ assert.match(page,/Stop if either\s+file is missing or unreadable/);
+ build();
+ assert.match(readFileSync(file,'utf8'),/name="robots" content="noindex,nofollow"/);
 });
