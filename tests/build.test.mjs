@@ -1170,6 +1170,13 @@ test('first-task guide routes readers to distinct file and PDF checks',()=>{
  build();
  const start=readFileSync('dist/docs/getting-started/index.html','utf8');
  const next=start.split('id="next-file-task"')[1]?.split('</section>')[0]??'';
+ const firstFile='href="/docs/files-and-workspace/#first-file-task"';
+ assert.ok(next.includes(firstFile));
+ assert.match(next,/Open the download to verify it contains the reviewed result/);
+ assert.match(next,/Reading and saving are separate checks/);
+ assert.ok(next.indexOf(firstFile)<next.indexOf('href="/docs/tools-and-runtime-assets/#first-tool-check"'));
+ assert.ok(next.indexOf(firstFile)<next.indexOf('href="/blog/compare-pdf-documents-ai-agent/"'));
+ assert.match(readFileSync('dist/docs/files-and-workspace/index.html','utf8'),/id="first-file-task"/);
  assert.ok(next.includes('href="/docs/tools-and-runtime-assets/#first-tool-check"'));
  assert.ok(next.includes('href="/blog/compare-pdf-documents-ai-agent/"'));
  assert.match(next,/A correct answer alone does not prove the tool ran/);
