@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="site-revision" content="web-ui-local-check-20261125"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="site-revision" content="install-download-channels-20261207"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title><meta name="description" content="{{DESCRIPTION}}"><meta name="robots" content="{{ROBOTS}}">
 <meta name="google-site-verification" content="{{VERIFICATION}}"><meta name="ga4-measurement-id" content="{{GA_ID}}">
 <link rel="canonical" href="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESCRIPTION}}"><meta property="og:url" content="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:image" content="{{ORIGIN}}/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f5f3ee">
@@ -12,7 +12,7 @@
 <header class="header"><div class="container nav"><a class="brand" href="/" aria-label="AgReady home"><span class="brand-mark" aria-hidden="true">a<span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span></span>AgReady<span class="brand-suffix">.ai</span></a><nav aria-label="Main navigation"><a href="/product/">Product</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav><a class="nav-cta" href="/docs/getting-started/" aria-label="Get started: setup and first-task guide">Get started</a></div></header><section id="analytics-banner" class="analytics-banner" role="region" aria-labelledby="analytics-banner-title" hidden><div class="container analytics-banner-inner"><div><h2 id="analytics-banner-title">Optional Google Analytics</h2><p>Allow Google Analytics to measure page visits, scrolling, outbound links and file-link clicks? You can use this site without it and change your choice in the footer. This choice does not control Cloudflare performance measurement. <a href="/privacy/">Privacy notice</a>.</p></div><div class="analytics-banner-actions"><button id="banner-accept" class="button secondary" type="button">Allow Google Analytics</button><button id="banner-decline" class="button secondary" type="button">Decline Google Analytics</button></div></div></section>
 <main tabindex="-1" id="main" class="container reading-page"><div class="eyebrow">DOCUMENTATION</div><h1>Install and start AgReady</h1>
 <p class="reading-lead">Install AgReady on the machine that will host your instance, start its server, and open that instance in your browser. The AgReady website is documentation—not a hosted account or your running instance.</p>
-<p>This guide covers the v0.0.1 release and its associated installer defaults. The download entrypoint and platform modules can change independently. Review the installer you actually download. These instructions are based on release materials, not a claim that a clean installation was tested here.</p>
+<p>The manual archive steps in this guide are pinned to v0.0.1. The catalog-driven installer is a separate path; its entrypoint and platform modules can change independently. Review the installer you actually download. These instructions are based on release materials, not a claim that a clean installation was tested here.</p>
 <section aria-labelledby="downloads"><h2 id="downloads">Choose your download</h2>
 <p>These are the four verified <strong>AgReady Server v0.0.1</strong> archives, published October 26, 2026. They include the Web UI. Check the <a href="https://github.com/coffeehc/agready-docs/releases/latest">latest GitHub release</a> for newer versions before choosing; the links below stay pinned to v0.0.1.</p>
 <h3 id="find-your-platform">Find the right archive for your machine</h3>
@@ -34,7 +34,8 @@
 <li><strong>Version-pinned manual archive:</strong> the four GitHub links above select v0.0.1 explicitly. The GitHub latest-release page describes that repository's releases, not the current version selected by the download-host installer.</li>
 <li><strong>Catalog-driven installer:</strong> the installer source reads the Server version from the download host's <a href="https://download.agready.ai/agready/versions.json">version catalog</a>. The script and its platform modules can change separately from these pinned links. Review the downloaded script, the selected version and that release's instructions before execution.</li>
 </ul>
-<p>If the two sources show different versions, first decide which release you intend to install. A newer version recorded in a source repository is not proof that its public packages are available. This guide does not certify the current download-host version or promise that the GitHub mirror has every release.</p>
+<p><strong>Checked December 7, 2026:</strong> the default download catalog listed AgReady Server <strong>v0.0.2</strong>, while <a href="https://github.com/coffeehc/agready-docs/releases/latest">GitHub’s latest release for this repository</a> was <strong>v0.0.1</strong>. Check both again before installing. This comparison checked the published version metadata, not a successful installation or first task.</p>
+<p>If the two sources show different versions, first decide which release you intend to install. A newer version recorded in a source repository is not proof that its public packages are available. The dated check does not guarantee what the installer selects later or which archives the GitHub mirror publishes.</p>
 <p>Keep each package with its own release metadata and checksums:</p>
 <ol>
 <li>Match the version, operating system and architecture in the archive filename to the release you selected.</li>
@@ -82,7 +83,7 @@
 <h2 id="installer">Download and review the installer</h2>
 <p>Download without executing:</p>
 <pre class="task-template">curl -fsSL https://download.agready.ai/agready/install.sh -o install-agready.sh</pre>
-<p>Inspect the saved script and the platform modules it retrieves. Confirm its destinations and requested privileges before running it:</p>
+<p>Read the saved entrypoint and the code it retrieves before deciding whether to run it. The default entrypoint retrieves and loads <a href="https://download.agready.ai/agready/scripts/bootstrap.sh">the bootstrap script</a>, which loads the platform-specific modules. Downloading the entrypoint alone does not pin those files or the Server version. Confirm the destinations, privileges and version source before running it:</p>
 <pre class="task-template">bash install-agready.sh</pre>
 <p>The platform start steps below cover the installer path. If you downloaded the pinned archive instead, use the <a href="#manual-linux-amd64">manual Linux AMD64 example</a> or the instructions bundled for your platform.</p>
 <h2>Start on Linux</h2>

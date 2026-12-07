@@ -237,7 +237,9 @@ test('weekly brief keeps a fictional, source-linked example and explicit cutoff'
 
 test('startup guide scopes source-derived platform behavior without private repository links',()=>{
  build(); const html=readFileSync('dist/docs/install-and-start/index.html','utf8');
- assert.match(html,/v0.0.1 release and its associated installer defaults/);
+ assert.match(html,/manual archive steps in this guide are pinned to v0\.0\.1/);
+ assert.match(html,/catalog-driven installer is a separate path/);
+ assert.match(html,/not a claim that a clean installation was tested here/);
  assert.match(html,/agready-server/);
  assert.match(html,/http:\/\/127\.0\.0\.1:18888\//);
  assert.match(html,/not a statement that the server listens only on loopback/);
@@ -1117,7 +1119,13 @@ test('download source guidance keeps catalog selection separate from pinned arch
  for(const text of ['Version-pinned manual archive','Catalog-driven installer','not proof that its public packages are available','binary_sha256','same release','stop before extraction or execution','reported version']) assert.ok(section.includes(text),text);
  assert.match(section,/href="https:\/\/download.agready.ai\/agready\/versions.json"/);
  assert.match(html,/href="#download-channels"/);
- assert.doesNotMatch(section,/v0\.0\.2|latest stable|guaranteed/);
+ const snapshot=section.match(/<p><strong>Checked December 7, 2026:<\/strong>[\s\S]*?<\/p>/)?.[0]??'';
+ assert.match(snapshot,/catalog listed AgReady Server <strong>v0\.0\.2<\/strong>.*was <strong>v0\.0\.1<\/strong>/);
+ assert.match(snapshot,/version metadata, not a successful installation or first task/);
+ assert.doesNotMatch(section.replace(snapshot,''),/v0\.0\.2|latest stable|guaranteed/);
+ const installer=html.split('<h2 id="installer">')[1]?.split('<h2>Start on Linux')[0]??'';
+ assert.match(installer,/href="https:\/\/download\.agready\.ai\/agready\/scripts\/bootstrap\.sh"/);
+ assert.match(installer,/Downloading the entrypoint alone does not pin those files or the Server version/);
  assert.equal((html.match(/releases\/download\/v0\.0\.1\/agready-v0\.0\.1-(?:darwin|linux)-(?:arm64|amd64)\.tar\.gz/g)||[]).length,4);
  assert.match(readFileSync('README.md','utf8'),/open_download_guide.*records the homepage guide-link click/);
  build();
