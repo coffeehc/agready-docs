@@ -67,7 +67,7 @@ test('brand and navigation stay consistent across all content pages',()=>{
  for(const path of paths){
   const html=readFileSync('dist'+path+'index.html','utf8');
   assert.equal((html.match(/AgReady<span class="brand-suffix">\.ai<\/span>/g)||[]).length,2,path);
-  assert.doesNotMatch(html,/>agready</);
+  assert.doesNotMatch(html.replaceAll('<code>agready</code>',''),/>agready</);
   assert.doesNotMatch(html,/Built for deliberate agentic work/);
   assert.match(html,/<a href="\/about\/">About<\/a><\/nav>/);
   assert.match(html,/class="footer-link" href="\/faq\/">FAQ/);
@@ -1126,6 +1126,11 @@ test('download source guidance keeps catalog selection separate from pinned arch
  const installer=html.split('<h2 id="installer">')[1]?.split('<h2>Start on Linux')[0]??'';
  assert.match(installer,/href="https:\/\/download\.agready\.ai\/agready\/scripts\/bootstrap\.sh"/);
  assert.match(installer,/Downloading the entrypoint alone does not pin those files or the Server version/);
+ const existing=installer.indexOf('id="existing-install"');
+ const run=installer.indexOf('bash install-agready.sh');
+ assert.ok(existing>=0 && run>existing,'installation warning must precede the executable step');
+ const warning=installer.slice(existing,run);
+ for(const phrase of ['<code>--install-dir</code>','<code>PATH</code>','exit without installing in the new directory','relink the existing executable path','same <code>agready-server</code> service','separate supported test machine or virtual machine','the installer was not run for this check']) assert.ok(warning.includes(phrase),phrase);
  assert.equal((html.match(/releases\/download\/v0\.0\.1\/agready-v0\.0\.1-(?:darwin|linux)-(?:arm64|amd64)\.tar\.gz/g)||[]).length,4);
  assert.match(readFileSync('README.md','utf8'),/open_download_guide.*records the homepage guide-link click/);
  build();

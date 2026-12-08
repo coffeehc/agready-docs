@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="site-revision" content="install-download-channels-20261207"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="site-revision" content="install-existing-instance-20261208"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title><meta name="description" content="{{DESCRIPTION}}"><meta name="robots" content="{{ROBOTS}}">
 <meta name="google-site-verification" content="{{VERIFICATION}}"><meta name="ga4-measurement-id" content="{{GA_ID}}">
 <link rel="canonical" href="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESCRIPTION}}"><meta property="og:url" content="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:image" content="{{ORIGIN}}/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f5f3ee">
@@ -83,7 +83,9 @@
 <h2 id="installer">Download and review the installer</h2>
 <p>Download without executing:</p>
 <pre class="task-template">curl -fsSL https://download.agready.ai/agready/install.sh -o install-agready.sh</pre>
-<p>Read the saved entrypoint and the code it retrieves before deciding whether to run it. The default entrypoint retrieves and loads <a href="https://download.agready.ai/agready/scripts/bootstrap.sh">the bootstrap script</a>, which loads the platform-specific modules. Downloading the entrypoint alone does not pin those files or the Server version. Confirm the destinations, privileges and version source before running it:</p>
+<p>Read the saved entrypoint and the code it retrieves before deciding whether to run it. The default entrypoint retrieves and loads <a href="https://download.agready.ai/agready/scripts/bootstrap.sh">the bootstrap script</a>, which loads the platform-specific modules. Downloading the entrypoint alone does not pin those files or the Server version. Confirm the destinations, privileges and version source before running it.</p>
+<p id="existing-install"><strong>Already running AgReady? A different install directory is not a separate test instance.</strong> On Linux and macOS, if the directory passed to <code>--install-dir</code> does not contain an executable, the installer can fall back to an existing <code>agready</code> on your command path (<code>PATH</code>). If the existing executable matches the selected release and checksum, the installer can exit without installing in the new directory. If an update proceeds, it can relink the existing executable path; on Linux, it can also restart the same <code>agready-server</code> service.</p>
+<p>For a side-by-side version comparison, use a separate supported test machine or virtual machine. For an intentional update, plan a backup and a maintenance window before running the installer. This behavior was checked in the published Linux and macOS scripts on December 8, 2026; the installer was not run for this check.</p>
 <pre class="task-template">bash install-agready.sh</pre>
 <p>The platform start steps below cover the installer path. If you downloaded the pinned archive instead, use the <a href="#manual-linux-amd64">manual Linux AMD64 example</a> or the instructions bundled for your platform.</p>
 <h2>Start on Linux</h2>
