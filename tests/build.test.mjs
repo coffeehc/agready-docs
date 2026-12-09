@@ -1266,7 +1266,14 @@ test('file quickstart ships a fictional input matching the inline example and se
   assert.ok(section.includes('role="status" id="'+id+'-status"'));
   assert.ok(section.split('<pre class="task-template" id="'+id+'">')[1]?.split('</pre>')[0].includes(step));
  }
- assert.ok(section.indexOf('id="first-file-read-prompt"') < section.indexOf('id="first-file-save-prompt"'));
+ const comparison=section.split('id="check-the-attachment"')[1]?.split('<div class="prompt-actions">')[0]??'';
+ for(const phrase of ['answers above are public','Keep it out of the prompt and earlier messages','without attaching a file','not proof that it read every line','in the session where the attached file was read']){
+  assert.ok(comparison.includes(phrase),phrase);
+ }
+ const readPrompt=section.split('id="first-file-read-prompt">')[1]?.split('</pre>')[0]??'';
+ assert.doesNotMatch(readPrompt,/CEDAR-END-42|Taylor/);
+ assert.ok(section.indexOf('id="first-file-read-prompt"') < section.indexOf('id="check-the-attachment"'));
+ assert.ok(section.indexOf('id="check-the-attachment"') < section.indexOf('id="first-file-save-prompt"'));
 });
 
 test('FAQ distinguishes missing PDF pages from missing attachments and unverified OCR',()=>{

@@ -43,7 +43,10 @@ and the exact end marker. Keep missing fields as "not stated".
 If any part is unavailable, say what you could not read. Do not guess.
 Do not browse, edit the original, create a file or send anything elsewhere.</pre>
 <p>Check the answer against your file: the project is <strong>Cedar</strong>; Taylor owns <strong>Review the outline</strong>, due <strong>12 November 2026</strong>; the owner and date for <strong>Check the references</strong> are <strong>not stated</strong>; and the end marker is <strong>CEDAR-END-42</strong>. A matching marker is a useful spot check, not proof that every part of a larger document was read correctly.</p>
-<p>Only after checking the answer, try a separate output request:</p>
+<h3 id="check-the-attachment">Optional: check that the answer came from your attachment</h3>
+<p>The answers above are public. If you want stronger evidence that your own copy was read, replace the end marker in your local <strong>file-check.txt</strong> with a new, made-up value. Keep it out of the prompt and earlier messages, and attach the edited copy in a fresh session. Use the same reading prompt and compare the returned marker with your edited file. The other fields should not change.</p>
+<p>For a comparison, send the same reading prompt in another fresh session <strong>without attaching a file</strong>. A good answer says the file is unavailable; it should not fill in its contents. If the attached run misses the new marker or the no-file run invents an answer, check the attachment before continuing. A correct marker is evidence that the run accessed data from your copy, not proof that it read every line.</p>
+<p>Only after checking the answer, try a separate output request in the session where the attached file was read:</p>
 <div class="prompt-actions"><button type="button" class="button secondary" hidden data-copy-prompt="first-file-save-prompt">Copy save-file prompt</button><span role="status" id="first-file-save-prompt-status"></span></div>
 <pre class="task-template" id="first-file-save-prompt">Save the checked answer as a new plain-text file named cedar-actions.txt
 in this session's files, using an available file-writing tool.
