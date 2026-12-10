@@ -1318,3 +1318,22 @@ test('document revision exercise publishes a checked two-version sample and answ
  build();
  assert.match(readFileSync(file,'utf8'),/name="robots" content="noindex,nofollow"/);
 });
+
+test('production exercise inputs remain downloadable but carry a scoped noindex rule',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const headers=readFileSync('dist/_headers','utf8');
+ const robotRules=readFileSync('dist/robots.txt','utf8');
+ const sitemap=readFileSync('dist/sitemap.xml','utf8');
+ assert.ok(headers.includes('\n/samples/*\n  X-Robots-Tag: noindex\n'));
+ assert.ok(!headers.includes('\n/*\n'), 'do not noindex the whole production host');
+ assert.ok(!headers.includes('\n/docs/*\n') && !headers.includes('\n/blog/*\n'));
+ assert.doesNotMatch(robotRules,/Disallow:/i);
+ assert.doesNotMatch(sitemap,/<loc>[^<]*\/(?:samples|examples)\//);
+ for(const name of ['file-check.txt','harbor-brief-v1.txt','harbor-brief-v2.txt']){
+  assert.deepEqual(readFileSync('dist/samples/'+name),readFileSync('public/samples/'+name));
+ }
+ for(const route of ['docs/files-and-workspace/','blog/compare-document-versions-ai-agent/']){
+  assert.match(readFileSync('dist/'+route+'index.html','utf8'),/name="robots" content="index,follow"/);
+  assert.ok(sitemap.includes('<loc>https://agready.ai/'+route+'</loc>'));
+ }
+});
