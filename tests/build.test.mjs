@@ -90,7 +90,7 @@ test('dedicated Get started CTA links to the tutorial, never last-child styling'
  build();
  const home=readFileSync('dist/index.html','utf8');
  assert.match(home,/id="start"/);
- assert.match(home,/This is a preparation checklist/);
+ assert.match(home,/You can read the exercise here; running it requires your own AgReady instance/);
  for(const path of ['/',...JSON.parse(readFileSync('src/pages.json','utf8')).map(p=>p.path)]){
   const html=readFileSync('dist'+path+'index.html','utf8');
   assert.match(html,/<\/nav><a class="nav-cta" href="\/docs\/getting-started\/"/);
@@ -1336,4 +1336,15 @@ test('production exercise inputs remain downloadable but carry a scoped noindex 
   assert.match(readFileSync('dist/'+route+'index.html','utf8'),/name="robots" content="index,follow"/);
   assert.ok(sitemap.includes('<loc>https://agready.ai/'+route+'</loc>'));
  }
+});
+
+test('homepage offers an inspectable file exercise without implying hosted execution',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/index.html','utf8');
+ const exercise=html.split('<section id="start"')[1]?.split('</section>')[0]??'';
+ assert.match(exercise,/href="\/docs\/files-and-workspace\/#first-file-task">Preview a first file task/);
+ assert.match(exercise,/running it requires your own AgReady instance and model connection/);
+ assert.match(exercise,/href="\/docs\/getting-started\/">illustrated first-use guide/);
+ assert.match(html,/href="\/docs\/install-and-start\/#downloads" data-cta="open_download_guide"/);
+ assert.match(readFileSync('dist/docs/files-and-workspace/index.html','utf8'),/id="first-file-task"/);
 });
