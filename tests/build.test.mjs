@@ -1280,7 +1280,7 @@ test('FAQ distinguishes missing PDF pages from missing attachments and unverifie
  build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
  const html=readFileSync('dist/faq/index.html','utf8');
  const answer=html.split('<h3 id="pdf-pages-missing">')[1]?.split('<h3')[0]??'';
- for(const phrase of ['try selecting a sentence','may need OCR','physical PDF pages actually checked','unreadable pages marked as unreadable','blank cells or zeros','permitted text extract','href="/docs/tools-and-runtime-assets/#tool-troubleshooting"','href="/blog/compare-pdf-documents-ai-agent/#missing-pdf-check"','whole attachment is absent']) assert.ok(answer.includes(phrase),phrase);
+ for(const phrase of ['copying that exact value','selectable heading above a scanned table','affected region may need OCR','If it copies correctly but the agent still misses it','physical PDF pages actually checked','unreadable pages marked as unreadable','blank cells or zeros','permitted text extract','href="/docs/tools-and-runtime-assets/#tool-troubleshooting"','href="/blog/compare-pdf-documents-ai-agent/#missing-pdf-check"','whole attachment is absent']) assert.ok(answer.includes(phrase),phrase);
  assert.match(html,/rel="canonical" href="https:\/\/agready\.ai\/faq\/"/);
  assert.match(readFileSync('dist/sitemap.xml','utf8'),/<loc>https:\/\/agready\.ai\/faq\/<\/loc>/);
 });
