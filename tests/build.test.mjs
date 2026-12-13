@@ -1234,6 +1234,11 @@ test('PDF comparison provides a checked XLSX handoff without claiming export',()
   assert.ok(section.includes(phrase),phrase);
  }
  assert.ok(html.indexOf('id="checked-excel-export"') > html.indexOf('id="missing-pdf-check"'));
+ const answer=html.split('<section id="answer-key">')[1]?.split('</section>')[0]??'';
+ assert.match(answer,/href="#missing-pdf-check"/);
+ assert.match(answer,/href="\/faq\/#pdf-pages-missing"/);
+ assert.match(answer,/300&nbsp;Mbps qualifier on PDF page 3/);
+ assert.match(answer,/Do not replace a value you could not read with zero or “not stated[.]”/);
 });
 
 test('PDF tutorial exposes three independently labeled copy buttons and keeps prompt text readable',()=>{
