@@ -274,6 +274,12 @@ test('Agent Ready vision stays distinct from product and is connected to existin
  const vision=readFileSync('dist/agent-ready/index.html','utf8');
  for(const phrase of ['my vision','default operator','open APIs','Inside AgReady','Inside the connected business system','user interface','not a certification']) assert.ok(vision.includes(phrase),phrase);
  assert.match(vision,/does not describe a fully implemented product/);
+ assert.match(vision,/id="takeover-example"/);
+ assert.match(vision,/tell the agent not to retry while you check/);
+ assert.match(vision,/open that ticket and check its status and activity history/);
+ assert.match(vision,/fictional handover, not a claim that a particular help desk is integrated/);
+ assert.ok(vision.includes('href="/docs/human-oversight/#before-retry"'));
+ assert.match(readFileSync('dist/docs/human-oversight/index.html','utf8'),/id="before-retry"/);
  for(const path of ['/','/product/','/docs/','/about/']) assert.ok(readFileSync('dist'+path+'index.html','utf8').includes('href="/agent-ready/"'),path);
  const product=readFileSync('dist/product/index.html','utf8');
  for(const phrase of ['Who is it for?','How do you work with it?','What is available, and what needs checking?']) assert.ok(product.includes(phrase));
