@@ -1330,6 +1330,22 @@ test('document revision exercise publishes a checked two-version sample and answ
  assert.match(readFileSync(file,'utf8'),/name="robots" content="noindex,nofollow"/);
 });
 
+test('deadline addendum exercise keeps the unchanged baseline requirements',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const page=readFileSync('dist/blog/compare-document-versions-ai-agent/index.html','utf8');
+ const section=page.split('<h2 id="version-addendum">')[1]?.split('</section>')[0]??'';
+ const addendum=readFileSync('dist/samples/harbor-brief-addendum.txt','utf8');
+ assert.match(section,/href="\/samples\/harbor-brief-addendum.txt" download="harbor-brief-addendum.txt"/);
+ assert.match(section,/Do not attach version 2/);
+ assert.match(section,/hidden data-copy-prompt="compare-addendum-prompt"/);
+ assert.match(section,/only \[H1\] changes/);
+ for(const item of ['single PDF [H2]','printed cover sheet [H3]','reviewer Morgan [H4]']) assert.ok(section.includes(item),item);
+ assert.match(addendum,/All other requirements in Version 1 remain in force/);
+ assert.deepEqual([...addendum.matchAll(/^\[(H\d+)\]/gm)].map(m=>m[1]),['H1']);
+ assert.match(addendum,/15:00 UTC on 9 April/);
+ assert.doesNotMatch(readFileSync('dist/sitemap.xml','utf8'),/harbor-brief-addendum\.txt/);
+});
+
 test('production exercise inputs remain downloadable but carry a scoped noindex rule',()=>{
  build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
  const headers=readFileSync('dist/_headers','utf8');

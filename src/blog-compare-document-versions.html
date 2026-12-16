@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="site-revision" content="document-version-compare-20261205"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="site-revision" content="document-version-addendum-20261216"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title><meta name="description" content="{{DESCRIPTION}}"><meta name="robots" content="{{ROBOTS}}">
 <meta name="google-site-verification" content="{{VERIFICATION}}"><meta name="ga4-measurement-id" content="{{GA_ID}}">
 <link rel="canonical" href="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESCRIPTION}}"><meta property="og:url" content="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:image" content="{{ORIGIN}}/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f5f3ee">
@@ -44,7 +44,17 @@ Do not edit the source files, send messages, or create a new file yet.</pre>
 <li><strong>[H5] Added:</strong> flag unresolved issues in the PDF.</li>
 <li><strong>[H4] Moved, not changed:</strong> the Review section moved above Delivery. Morgan is still the reviewer.</li>
 </ul>
-<p>If the newer file is an addendum rather than a full replacement, absence does not prove removal. Check the addendum’s stated scope and any unresolved conflict before updating a requirement. Only after review, <a href="/docs/files-and-workspace/#download">save and download a separate result</a> if your setup provides the needed tools.</p>
+<p>Only after review, <a href="/docs/files-and-workspace/#download">save and download a separate result</a> if your setup provides the needed tools.</p>
+</section>
+<section aria-labelledby="version-addendum"><h2 id="version-addendum">Compare an addendum without deleting unchanged requirements</h2>
+<p>If the newer file is an addendum rather than a full replacement, absence does not prove removal. To see the difference, start a fresh session and attach <a href="/samples/harbor-brief-v1.txt" download="harbor-brief-v1.txt">Harbor version 1</a> and the fictional <a href="/samples/harbor-brief-addendum.txt" download="harbor-brief-addendum.txt">deadline addendum</a>. Do not attach version 2 for this exercise.</p>
+<div class="prompt-actions"><button type="button" class="button secondary" hidden data-copy-prompt="compare-addendum-prompt">Copy addendum comparison prompt</button><span role="status" id="compare-addendum-prompt-status"></span></div>
+<pre class="task-template" id="compare-addendum-prompt">Use only harbor-brief-v1.txt and harbor-brief-addendum.txt.
+Confirm both attachments are readable and quote the addendum’s scope.
+Which requirements does it change? Which original requirements remain?
+Cite each requirement ID and label anything unclear as unresolved.
+Do not edit files, create files, or send messages. Reply in chat.</pre>
+<p><strong>Expected result:</strong> only [H1] changes, from 8 April to 9 April at 15:00 UTC. The single PDF [H2], printed cover sheet [H3] and reviewer Morgan [H4] still apply. If the answer removes the cover sheet, check that the agent used the addendum and not the full revision from the previous exercise.</p>
 </section>
 </main>
 <footer class="container footer"><a class="brand" href="/">AgReady<span class="brand-suffix">.ai</span></a><a class="footer-link" href="/faq/">FAQ</a><a class="footer-link" href="/privacy/">Privacy</a><a class="footer-link" href="mailto:hello@agready.ai">hello@agready.ai</a><button class="privacy-link" id="privacy-open" type="button">Google Analytics preference</button><span class="footer-year">© 2026 AgReady</span></footer>
