@@ -1375,3 +1375,14 @@ test('homepage offers an inspectable file exercise without implying hosted execu
  assert.match(html,/href="\/docs\/install-and-start\/#downloads" data-cta="open_download_guide"/);
  assert.match(readFileSync('dist/docs/files-and-workspace/index.html','utf8'),/id="first-file-task"/);
 });
+
+test('session correction links to both full replacement and narrow addendum exercises',()=>{
+ const guide=readFileSync('dist/docs/sessions-and-context/index.html','utf8');
+ const exercise=readFileSync('dist/blog/compare-document-versions-ai-agent/index.html','utf8');
+ const correction=guide.split('id="test-correction"')[1]?.split('</section>')[0]??'';
+ for (const id of ['version-inputs','version-addendum']){
+  assert.ok(correction.includes('href="/blog/compare-document-versions-ai-agent/#'+id+'"'),id);
+  assert.equal(exercise.split('id="'+id+'"').length,2,id);
+ }
+ assert.match(correction,/ask before treating omitted requirements as removed/);
+});
