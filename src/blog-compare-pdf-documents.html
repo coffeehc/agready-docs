@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="site-revision" content="pdf-comparison-copy-prompts-20261202"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="site-revision" content="pdf-comparison-identifier-check-20261224"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title><meta name="description" content="{{DESCRIPTION}}"><meta name="robots" content="{{ROBOTS}}">
 <meta name="google-site-verification" content="{{VERIFICATION}}"><meta name="ga4-measurement-id" content="{{GA_ID}}">
 <link rel="canonical" href="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:type" content="website"><meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESCRIPTION}}"><meta property="og:url" content="{{ORIGIN}}{{PAGE_PATH}}"><meta property="og:image" content="{{ORIGIN}}/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f5f3ee">
@@ -97,6 +97,11 @@ table in chat. Do not rename a CSV or claim an export succeeded.
 If saved, report the filename and the number of data rows.</pre>
 <p>Open the workbook yourself. Pick one decision-driving row and trace it back to the PDF. In this exercise, the Pi 3 Model B+ Ethernet row should still say that the stated maximum is 300&nbsp;Mbps, not just “Gigabit Ethernet.” The Pi Zero 2 W wired Ethernet entry should still say “not stated,” not “none.” A workbook that opens but changes either meaning fails the export check.</p>
 <ul><li>Does the file open in the application you plan to use?</li><li>Do product IDs, leading zeros, dates and decimal separators still mean the same thing?</li><li>Does each decision-driving value retain its source reference?</li><li>Are missing fields and unreadable sections still visible after export?</li><li>If calculations were requested, do verified inputs reproduce the totals?</li></ul>
+<h3 id="check-distinct-item-codes">Check that two different item codes stay different</h3>
+<p>For another export check, use these two fictional source rows:</p>
+<ul><li>Item code <code>00123</code>, quantity 2</li><li>Item code <code>123</code>, quantity 3</li></ul>
+<p>In the workbook, both codes must remain distinct text values and both quantities must remain numbers. The correct total is 5, but a total of 5 alone does not prove the codes survived. If both codes become the number 123, or both are padded to 00123, records that should remain separate can be matched incorrectly. A workbook cell that displays 00123 might still store the number 123.</p>
+<p>For example, if the item codes are in A2 and A3 and the quantities are in B2 and B3, Excel checks such as <code>=AND(ISTEXT(A2),EXACT(A2,"00123"))</code>, <code>=AND(ISTEXT(A3),EXACT(A3,"123"))</code> and <code>=AND(ISNUMBER(B2),ISNUMBER(B3))</code> should all return TRUE when entered as formulas in spare cells (use your local formula separator if needed). <a href="https://support.microsoft.com/en-us/excel/functions/is-functions">IS functions</a> check cell types; <a href="https://support.microsoft.com/en-us/excel/functions/exact-function">EXACT</a> compares the code text. Compare the quantity values against the source too. See <a href="/faq/#spreadsheet-leading-zeros">how to preserve IDs when exporting or importing a spreadsheet</a>.</p>
 <p>If file creation is unavailable, a checked table in the conversation is a useful intermediate result. It is not evidence of a completed Excel export.</p></section>
 <section><h2>Correct one field without repeating everything</h2>
 <p>Keep the assignment in the same session. Identify the source and field to revise: “Recheck the Pi 3 Model B+ Ethernet entry on PDF page 3. Keep the documented maximum separate from the interface label. Update only conclusions that depend on this entry.” Ask for a short change summary and a new output version.</p>
