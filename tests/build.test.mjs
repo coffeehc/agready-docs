@@ -514,7 +514,11 @@ test('docs task paths connect real work to existing guides without inventing res
  assert.match(section,/activation, not a verified completed task/);
  assert.match(section,/filename in a response is not proof/);
  const routes=new Set(JSON.parse(readFileSync('src/pages.json','utf8')).map(p=>p.path));
- for(const [,href] of section.matchAll(/href="([^"]+)"/g)) assert.ok(routes.has(href),'Known task-path destination: '+href);
+ for(const [,href] of section.matchAll(/href="([^"]+)"/g)){
+  const [route,fragment]=href.split('#');
+  assert.ok(routes.has(route),'Known task-path destination: '+href);
+  if(fragment) assert.ok(readFileSync('dist'+route+'index.html','utf8').includes('id="'+fragment+'"'),'Known task-path fragment: '+href);
+ }
  assert.ok(html.indexOf('id="task-paths"')<html.indexOf('Set up an instance'));
  assert.equal((readFileSync('dist/sitemap.xml','utf8').match(/<loc>/g)||[]).length,34);
 });
@@ -1385,4 +1389,19 @@ test('session correction links to both full replacement and narrow addendum exer
   assert.equal(exercise.split('id="'+id+'"').length,2,id);
  }
  assert.match(correction,/ask before treating omitted requirements as removed/);
+});
+
+
+test('recurring source-coverage exercise separates no updates, partial and unavailable inputs',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/docs/recurring-tasks/index.html','utf8');
+ assert.match(html,/id="check-fresh-source"/);
+ assert.match(html,/Case 1 – complete/);
+ assert.match(html,/Case 2 – partial/);
+ assert.match(html,/Case 3 – unavailable/);
+ assert.match(html,/only if both records were checked\s+through its end/);
+ assert.match(html,/09:00 result is historical/);
+ assert.match(html,/failed read time is not a source observation time/);
+ assert.match(html,/exercise checks the reporting logic, not AgReady's live access/);
+ for(const source of ['dist/docs/index.html','dist/blog/weekly-project-brief/index.html']) assert.ok(readFileSync(source,'utf8').includes('href="/docs/recurring-tasks/#check-fresh-source"'));
 });

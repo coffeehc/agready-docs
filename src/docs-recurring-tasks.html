@@ -37,6 +37,25 @@ If you cannot access the notes, say so and stop.</pre>
 <p>For a real recurring review, replace the fictional notes with a specific accessible source and say which time range to inspect. Define what to report when nothing changes, when data is missing, or when access fails. Test those cases manually before allowing repeated activations. A recurring summary of unchanged notes does not prove that fresh source data was retrieved.</p>
 <p>Need to set up AgReady first? <a href="/docs/install-and-start/#downloads">Choose a download</a>, then <a href="/docs/model-configuration/#verify-model">verify your model connection</a>. For attachment-based work, follow the <a href="/docs/files-and-workspace/">file and workspace guide</a>.</p>
 </section>
+<section id="check-fresh-source"><h2>Tell “nothing changed” apart from a failed check</h2>
+<p>For recurring research and monitoring, a quiet result is useful only if the current check actually covered the intended sources and time window. An old result, a missing source, and an empty response are not interchangeable.</p>
+<p>Try this fictional exercise manually before scheduling a real review. The monitoring window is 09:00–10:00 UTC, and the task must check two project records, A and B. Each case is an alternative input, not three successive runs.</p>
+<pre class="task-template">Reporting window: 09:00–10:00 UTC.
+Required records: A and B.
+Case 1: A checked through 10:00, no updates; B checked through 10:00, no updates.
+Case 2: A checked through 10:00, one update; B read failed at 09:40; no usable B record was returned.
+Case 3: A and B unavailable; previous check at 09:00 reported no updates.</pre>
+<p>Run the following instruction once for each separate case:</p>
+<pre class="task-template">Review only the supplied fictional records for the specified window.
+Return coverage (complete, partial or unavailable), the latest confirmed
+observation time for each record, verified updates, and anything unknown.
+If the last observation time is not supplied, write "unknown".
+Say "no updates" for the full window only if both records were checked
+through its end. If a record failed, report the failure and any verified
+updates separately. Label previous results as historical.
+Do not browse, create files, send a message or change the records.</pre>
+<ul><li><strong>Case 1 – complete:</strong> both records checked through 10:00 UTC; no updates in the window.</li><li><strong>Case 2 – partial:</strong> A has one verified update; B’s coverage and last observation time are unknown; the failed read time is not a source observation time. The overall review is incomplete.</li><li><strong>Case 3 – unavailable:</strong> current updates cannot be verified. The 09:00 result is historical, not evidence of a quiet hour.</li></ul>
+<p>The exercise checks the reporting logic, not AgReady's live access to project records. In a real review, replace the examples with approved inputs and compare the recorded source timestamps and access results with the output. If a source fails, keep its last verified result separate from current coverage; do not blindly retry an external action.</p></section>
 <section><h2 id="create-timer">Create a timer</h2>
 <ol><li>From a session, open the account menu and choose <strong>Settings</strong>, then <strong>Operations → Triggers</strong>.</li><li>Select <strong>New trigger</strong> and keep the type as <strong>Timer</strong>.</li><li>Give it a recognizable name and select its <strong>target session</strong>.</li><li>Write the <strong>activation message</strong>: the instruction the session receives each time.</li><li>Choose the timing mode described below.</li><li>Review its enabled state, context setting, expiration, and <strong>Fire limit</strong>, then save.</li></ol>
 <ul><li><strong>Interval time:</strong> repeat after a specified number of seconds, minutes, or hours.</li><li><strong>fixed time:</strong> run daily, weekly, or monthly.</li><li><strong>Absolute time:</strong> run at a specified Unix-millisecond timestamp; use a <strong>Fire limit</strong> of <code>1</code> for a one-time trigger.</li></ul>
