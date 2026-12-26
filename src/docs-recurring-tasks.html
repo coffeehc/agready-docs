@@ -56,6 +56,19 @@ updates separately. Label previous results as historical.
 Do not browse, create files, send a message or change the records.</pre>
 <ul><li><strong>Case 1 – complete:</strong> both records checked through 10:00 UTC; no updates in the window.</li><li><strong>Case 2 – partial:</strong> A has one verified update; B’s coverage and last observation time are unknown; the failed read time is not a source observation time. The overall review is incomplete.</li><li><strong>Case 3 – unavailable:</strong> current updates cannot be verified. The 09:00 result is historical, not evidence of a quiet hour.</li></ul>
 <p>The exercise checks the reporting logic, not AgReady's live access to project records. In a real review, replace the examples with approved inputs and compare the recorded source timestamps and access results with the output. If a source fails, keep its last verified result separate from current coverage; do not blindly retry an external action.</p></section>
+<section id="catch-up-missed-source"><h2>Catch up a missed source on the next review</h2>
+<p>If a source was unavailable last time, checking only the new hour can leave an earlier gap. Keep a separate record of the last verified coverage for each source. A recovered source may reveal a change that happened before the previous report.</p>
+<p>Try this second fictional exercise with two successive reviews, rather than alternative cases:</p>
+<pre class="task-template">10:00 UTC report: A checked through 10:00, no updates.
+B was last verified through 09:00; its 09:00–10:00 window is unknown.
+11:00 UTC read: A checked 10:00–11:00, no updates.
+B recovered and was checked 09:00–11:00.
+B-14, revision 1: review completed at 09:35, first verified at 11:00.
+The same B-14 revision 1 is returned a second time.</pre>
+<p>Ask the session to report what has now been verified, retain both the occurrence time and the verification time, and count identical record IDs and revisions only once. Preserve the 10:00 report as partial at its original cutoff. Use only these supplied observations; do not browse, change records, create files or send messages.</p>
+<ul><li><strong>Expected result:</strong> A and B are verified through 11:00; report one newly verified B-14 finding. It occurred at 09:35 UTC and was first verified at 11:00 UTC. The 10:00 report remains partial, rather than silently being rewritten.</li>
+<li><strong>Try an incomplete recovery:</strong> if B was checked only through 10:30, the 10:30–11:00 window remains unknown, even if B-14 was found.</li></ul>
+<p>In a real review, use the source's documented time filters and confirm that all required pages were read before advancing its verified coverage. This exercise tests the reasoning and reporting procedure, not automatic catch-up, cursor storage, or deduplication by AgReady.</p></section>
 <section><h2 id="create-timer">Create a timer</h2>
 <ol><li>From a session, open the account menu and choose <strong>Settings</strong>, then <strong>Operations → Triggers</strong>.</li><li>Select <strong>New trigger</strong> and keep the type as <strong>Timer</strong>.</li><li>Give it a recognizable name and select its <strong>target session</strong>.</li><li>Write the <strong>activation message</strong>: the instruction the session receives each time.</li><li>Choose the timing mode described below.</li><li>Review its enabled state, context setting, expiration, and <strong>Fire limit</strong>, then save.</li></ol>
 <ul><li><strong>Interval time:</strong> repeat after a specified number of seconds, minutes, or hours.</li><li><strong>fixed time:</strong> run daily, weekly, or monthly.</li><li><strong>Absolute time:</strong> run at a specified Unix-millisecond timestamp; use a <strong>Fire limit</strong> of <code>1</code> for a one-time trigger.</li></ul>

@@ -1405,3 +1405,18 @@ test('recurring source-coverage exercise separates no updates, partial and unava
  assert.match(html,/exercise checks the reporting logic, not AgReady's live access/);
  for(const source of ['dist/docs/index.html','dist/blog/weekly-project-brief/index.html']) assert.ok(readFileSync(source,'utf8').includes('href="/docs/recurring-tasks/#check-fresh-source"'));
 });
+
+test('recurring recovery exercise preserves missed coverage and original report',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/docs/recurring-tasks/index.html','utf8');
+ const section=html.split('id="catch-up-missed-source"')[1]?.split('</section>')[0]??'';
+ assert.equal(html.split('id="catch-up-missed-source"').length,2);
+ assert.match(section,/last verified through 09:00/);
+ assert.match(section,/B recovered and was checked 09:00–11:00/);
+ assert.match(section,/The same B-14 revision 1 is returned a second time/);
+ assert.match(section,/report one newly verified B-14 finding/);
+ assert.match(section,/occurred at 09:35 UTC and was first verified at 11:00 UTC/);
+ assert.match(section,/10:00 report remains partial/);
+ assert.match(section,/10:30–11:00 window remains unknown/);
+ assert.match(section,/not automatic catch-up, cursor storage, or deduplication by AgReady/);
+});
