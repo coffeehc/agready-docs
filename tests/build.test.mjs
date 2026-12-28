@@ -1419,4 +1419,8 @@ test('recurring recovery exercise preserves missed coverage and original report'
  assert.match(section,/10:00 report remains partial/);
  assert.match(section,/10:30–11:00 window remains unknown/);
  assert.match(section,/not automatic catch-up, cursor storage, or deduplication by AgReady/);
+ assert.match(section,/no records on the first page but indicates that another page may be available/);
+ assert.match(section,/next read fails, report partial coverage and keep B’s last verified cutoff at 09:00 UTC/);
+ assert.match(section,/explicitly ends the list for 09:00–11:00, report the finding once and advance B’s cutoff to 11:00 UTC/);
+ assert.match(section,/href="https:\/\/google\.aip\.dev\/158"/);
 });
