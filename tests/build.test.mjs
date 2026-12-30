@@ -1235,6 +1235,16 @@ test('PDF comparison teaches a missing-source check before spreadsheet delivery'
  assert.match(readFileSync(file,'utf8'),/name="robots" content="noindex,nofollow"/);
 });
 
+test('PDF comparison checks column reading order independently of recognized text',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
+ const section=html.split('<section id="check-pdf-reading-order">')[1]?.split('</section>')[0]??'';
+ for(const phrase of ['UA1_Tpdf-G4_03/','UA1_Tpdf-G4_F03/','one sample at a time in a fresh session','Keep the answer below out of the prompt','three body paragraphs of five lines each','Its last two lines belong with the second paragraph','fifteen body lines in the wrong groups','different readers may handle it differently','not a test result for AgReady']) assert.ok(section.includes(phrase),phrase);
+ assert.ok(html.indexOf('id="check-pdf-reading-order"')<html.indexOf('Extract first, compare second'));
+ const faq=readFileSync('dist/faq/index.html','utf8');
+ assert.ok(faq.includes('href="/blog/compare-pdf-documents-ai-agent/#check-pdf-reading-order"'));
+});
+
 test('PDF comparison provides a checked XLSX handoff without claiming export',()=>{
  build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
  const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
