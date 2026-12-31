@@ -1245,6 +1245,15 @@ test('PDF comparison checks column reading order independently of recognized tex
  assert.ok(faq.includes('href="/blog/compare-pdf-documents-ai-agent/#check-pdf-reading-order"'));
 });
 
+test('PDF reading order distinguishes extraction evidence from a repaired final grouping',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
+ const section=html.split('<section id="check-pdf-reading-order">')[1]?.split('</section>')[0]??'';
+ for(const phrase of ['keep that view before asking the agent to regroup it','one file is marked FAIL','a repair rather than evidence of correct extraction','extraction order as failed and final grouping as correct','extraction order as unverified, even when the final grouping is correct']) assert.ok(section.includes(phrase),phrase);
+ const files=readFileSync('dist/docs/files-and-workspace/index.html','utf8');
+ assert.ok(files.includes('href="/blog/compare-pdf-documents-ai-agent/#check-pdf-reading-order"'));
+});
+
 test('PDF comparison provides a checked XLSX handoff without claiming export',()=>{
  build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
  const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
