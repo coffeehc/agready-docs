@@ -1254,6 +1254,16 @@ test('PDF reading order distinguishes extraction evidence from a repaired final 
  assert.ok(files.includes('href="/blog/compare-pdf-documents-ai-agent/#check-pdf-reading-order"'));
 });
 
+test('PDF comparison distinguishes visible source characters from hidden OCR text',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
+ const section=html.split('<section id="check-pdf-characters">')[1]?.split('</section>')[0]??'';
+ for(const phrase of ['hidden OCR text','UA1_Tpdf-G2_06/','fictional scanned label','<code>001208</code>','<code>OO12O8</code>','original extracted string separate from the visually verified value','leave it unresolved','independent checks','not a measured OCR result for AgReady']) assert.ok(section.includes(phrase),phrase);
+ assert.ok(html.indexOf('id="check-pdf-characters"')<html.indexOf('Extract first, compare second'));
+ const faq=readFileSync('dist/faq/index.html','utf8');
+ assert.ok(faq.includes('href="/blog/compare-pdf-documents-ai-agent/#check-pdf-characters"'));
+});
+
 test('PDF comparison provides a checked XLSX handoff without claiming export',()=>{
  build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
  const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
