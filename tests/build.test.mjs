@@ -1264,6 +1264,16 @@ test('PDF comparison distinguishes visible source characters from hidden OCR tex
  assert.ok(faq.includes('href="/blog/compare-pdf-documents-ai-agent/#check-pdf-characters"'));
 });
 
+test('PDF comparison verifies continued table rows against both pages before export',()=>{
+ build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
+ const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
+ const section=html.split('<section id="check-pdf-split-row">')[1]?.split('</section>')[0]??'';
+ for(const phrase of ['fictional source table','A17, Test kit, 12 packs','A18, Sample vials, 8 packs','Store below 25 °C','two data records, not three','evidence on PDF pages 1 and 2','Matching headers alone do not establish','Cite both pages','leave that field unresolved','not a measured PDF parsing result for AgReady','Tagged-PDF-Best-Practice-Guide.pdf#page=32']) assert.ok(section.includes(phrase),phrase);
+ assert.ok(html.indexOf('id="check-pdf-split-row"')<html.indexOf('Extract first, compare second'));
+ const faq=readFileSync('dist/faq/index.html','utf8');
+ assert.ok(faq.includes('href="/blog/compare-pdf-documents-ai-agent/#check-pdf-split-row"'));
+});
+
 test('PDF comparison provides a checked XLSX handoff without claiming export',()=>{
  build({SITE_PUBLISH:'true',SITE_ORIGIN:'https://agready.ai'});
  const html=readFileSync('dist/blog/compare-pdf-documents-ai-agent/index.html','utf8');
